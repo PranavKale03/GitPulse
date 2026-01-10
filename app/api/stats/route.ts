@@ -1,11 +1,12 @@
-
 import { NextRequest, NextResponse } from "next/server";
 import { fetchGitHubUser } from "@/lib/github";
 import { generateStatsSVG } from "@/lib/svg";
+import { getTheme } from "@/lib/themes";
 
 export async function GET(req: NextRequest) {
     const searchParams = req.nextUrl.searchParams;
     const username = searchParams.get("user");
+    const themeName = searchParams.get("theme") || "dark";
 
     if (!username) {
         return new NextResponse("Missing user parameter", { status: 400 });
@@ -13,7 +14,8 @@ export async function GET(req: NextRequest) {
 
     try {
         const data = await fetchGitHubUser(username);
-        const svg = generateStatsSVG(data);
+        const theme = getTheme(themeName);
+        const svg = generateStatsSVG(data, theme);
 
         return new NextResponse(svg, {
             headers: {

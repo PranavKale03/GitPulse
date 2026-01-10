@@ -1,12 +1,17 @@
 
 import Link from 'next/link';
 import { Github } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { motion } from 'framer-motion';
 
 export function Navbar() {
     return (
-        <nav className="fixed top-8 left-0 right-0 z-50 mx-auto max-w-6xl w-[90%] rounded-full border border-white/5 backdrop-blur-md">
+        <motion.nav
+            initial={{ y: -100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="fixed top-8 left-0 right-0 z-50 mx-auto max-w-6xl w-[90%] rounded-full border border-white/5 backdrop-blur-md"
+        >
             <div className="px-6">
                 <div className="flex items-center justify-between h-16">
                     <div className="flex items-center gap-8">
@@ -35,12 +40,12 @@ export function Navbar() {
                                 target="_blank"
                             >
                                 <Github className="w-4 h-4" />
-                                Star on GitHub
+                                <span className='hidden md:inline'>Star on GitHub</span>
                             </Link>
                         </Button>
                     </div>
                 </div>
             </div>
-        </nav>
+        </motion.nav>
     );
 }

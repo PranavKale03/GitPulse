@@ -34,7 +34,13 @@ export function LivePreview({ username }: PreviewProps) {
   return (
     <section id="preview" className="py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col items-center gap-8"
+        >
           <Tabs
             value={activeTab}
             onValueChange={setActiveTab}
@@ -133,8 +139,8 @@ export function LivePreview({ username }: PreviewProps) {
               </Button>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </section >
   );
 }

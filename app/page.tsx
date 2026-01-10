@@ -10,6 +10,8 @@ import { Footer } from '@/components/footer';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
+import { motion } from 'framer-motion';
+
 export default function Home() {
   const [username, setUsername] = useState('PranavKale03');
 
@@ -23,7 +25,13 @@ export default function Home() {
         <Features />
 
         {/* Open Source Callout */}
-        <section className="py-20 text-center">
+        <motion.section
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="py-20 text-center"
+        >
           <div className="max-w-3xl mx-auto px-4">
             <div className="inline-block p-4 rounded-full bg-white/5 border border-white/10 mb-6">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-yellow-400">
@@ -43,7 +51,7 @@ export default function Home() {
               </Link>
             </Button>
           </div>
-        </section>
+        </motion.section>
       </main>
 
       <Footer />

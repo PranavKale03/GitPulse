@@ -68,7 +68,7 @@ export function Features() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-500">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 leading-tight bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-500">
             Everything you need.
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
@@ -88,7 +88,7 @@ export function Features() {
             <motion.div
               key={i}
               variants={item}
-              className="glass-card p-6 rounded-2xl hover:bg-white/5 transition-colors group"
+              className="p-6 rounded-2xl bg-black/10 hover:bg-white/1 border border-white/5 hover:border-white/10 transition-colors group"
             >
               <div className="w-12 h-12 rounded-lg bg-[var(--electric-blue)]/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <feature.icon className="w-6 h-6 text-[var(--electric-blue)]" />

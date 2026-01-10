@@ -6,7 +6,7 @@ import { generateTrophiesSVG } from "@/lib/svg";
 
 export async function GET(req: NextRequest) {
     const searchParams = req.nextUrl.searchParams;
-    const username = searchParams.get("user");
+    const username = searchParams.get("username") || searchParams.get("user");
 
     if (!username) {
         return new NextResponse("Missing user parameter", { status: 400 });

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Copy, Check, ExternalLink, CheckCheck } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Copy, Check, ExternalLink, CheckCheck, Loader } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -14,16 +14,41 @@ interface PreviewProps {
 export function LivePreview({ username }: PreviewProps) {
   const [activeTab, setActiveTab] = useState("stats");
   const [copied, setCopied] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
+  const [origin, setOrigin] = useState("https://gitspulse.vercel.app");
+  const imgRef = useRef<HTMLImageElement>(null);
 
-  // Update these URLs to match your deployed domain or localhost
-  const baseUrl = "https://gitspulse.vercel.app/api";
+  // Avoid hydration mismatch by setting origin only on client side
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setOrigin(window.location.origin);
+    }
+  }, []);
 
-  const getImageUrl = (type: string) => `${baseUrl}/${type}?user=${username}`;
+  // Reset loading state when username or tab changes
+  useEffect(() => {
+    setIsLoading(true);
+    setHasError(false);
+  }, [username, activeTab]);
+
+  // Check if image is already loaded (cached) on mount or update
+  useEffect(() => {
+    if (imgRef.current?.complete) {
+      setIsLoading(false);
+    }
+  }, [username, activeTab]);
+
+  const getImageUrl = (type: string) => {
+    if (type === 'trophies') {
+      return `/api/trophies?username=${username}`;
+    }
+    return `/api/cards/${type}?username=${username}&theme=dark`;
+  };
 
   const copyMarkdown = () => {
-    const markdown = `[![GitHub ${activeTab}](${getImageUrl(
-      activeTab
-    )})](https://github.com/${username})`;
+    const fullUrl = `${origin}${getImageUrl(activeTab)}`;
+    const markdown = `[![GitHub ${activeTab}](${fullUrl})](https://github.com/${username})`;
     navigator.clipboard.writeText(markdown);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -43,7 +68,11 @@ export function LivePreview({ username }: PreviewProps) {
         >
           <Tabs
             value={activeTab}
-            onValueChange={setActiveTab}
+            onValueChange={(val) => {
+              setActiveTab(val);
+              setIsLoading(true);
+              setHasError(false);
+            }}
             className="relative z-10 w-full items-center"
           >
             <TabsList className="relative h-14 items-center justify-center rounded-full bg-white/1 border border-white/5 px-2">
@@ -79,16 +108,40 @@ export function LivePreview({ username }: PreviewProps) {
             <div className="glass-card p-8 rounded-3xl flex items-center justify-center min-h-[300px] relative overflow-hidden border border-white/10 bg-gradient-to-b from-white/5 to-transparent backdrop-blur-xl">
               <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
 
+              {/* Loading State */}
+              {isLoading && (
+                <div className="absolute inset-0 flex items-center justify-center z-20">
+                  <Loader className="w-8 h-8 animate-spin text-[var(--electric-blue)]" />
+                </div>
+              )}
+
+              {/* Error State */}
+              {hasError && !isLoading && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center z-20 text-center p-4">
+                  <p className="text-red-400 font-semibold mb-2">Failed to load preview</p>
+                  <p className="text-sm text-gray-400">Check the username and try again.</p>
+                </div>
+              )}
+
               {/* Image Preview */}
-              <div className="relative z-10 transition-transform duration-300 group-hover:scale-[1.02]">
+              <div className={cn(
+                "relative z-10 transition-transform duration-300 group-hover:scale-[1.02]",
+                (isLoading || hasError) ? "opacity-0" : "opacity-100"
+              )}>
                 <motion.img
-                  key={activeTab}
+                  key={`${activeTab}-${username}`}
+                  ref={imgRef}
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.3 }}
                   src={getImageUrl(activeTab)}
                   alt={`${username} ${activeTab}`}
                   className="rounded-lg shadow-2xl max-w-full"
+                  onLoad={() => setIsLoading(false)}
+                  onError={() => {
+                    setIsLoading(false);
+                    setHasError(true);
+                  }}
                 />
               </div>
 
@@ -121,7 +174,7 @@ export function LivePreview({ username }: PreviewProps) {
             <div className="bg-black/40 backdrop-blur-md rounded-full px-2 py-2 pl-4 font-mono text-sm text-gray-400 border border-white/10 flex items-center justify-between relative group/code gap-4 shadow-lg">
               <div className="overflow-x-auto no-scrollbar mask-gradient flex-1">
                 <code className="text-nowrap whitespace-nowrap">
-                  [![GitHub {activeTab}]({getImageUrl(activeTab)}
+                  [![GitHub {activeTab}]({`${origin}${getImageUrl(activeTab)}`}
                   )](https://github.com/{username})
                 </code>
               </div>

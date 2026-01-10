@@ -1,15 +1,45 @@
+"use client";
+
+import { motion } from "framer-motion";
 
 export default function ApiReferencePage() {
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.1,
+                delayChildren: 0.2
+            }
+        }
+    };
+
+    const itemVariants = {
+        hidden: { y: 20, opacity: 0 },
+        visible: {
+            y: 0,
+            opacity: 1,
+            transition: {
+                duration: 0.5
+            }
+        }
+    };
+
     return (
-        <div className="space-y-8">
-            <div>
+        <motion.div
+            className="space-y-8"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+        >
+            <motion.div variants={itemVariants}>
                 <h1 className="text-4xl font-bold mb-4 text-white">API Reference</h1>
                 <p className="text-xl text-muted-foreground">
                     Detailed guide to GitPulse API endpoints and parameters.
                 </p>
-            </div>
+            </motion.div>
 
-            <section>
+            <motion.section variants={itemVariants}>
                 <h2 className="text-2xl font-bold mb-4 text-white flex items-center gap-2">
                     <span className="px-2 py-1 bg-green-500/10 text-green-500 text-sm rounded border border-green-500/20">GET</span>
                     /api/cards/stats
@@ -54,9 +84,9 @@ export default function ApiReferencePage() {
                         </tbody>
                     </table>
                 </div>
-            </section>
+            </motion.section>
 
-            <section className="pt-8 border-t border-white/5">
+            <motion.section className="pt-8 border-t border-white/5" variants={itemVariants}>
                 <h2 className="text-2xl font-bold mb-4 text-white flex items-center gap-2">
                     <span className="px-2 py-1 bg-green-500/10 text-green-500 text-sm rounded border border-green-500/20">GET</span>
                     /api/cards/streak
@@ -68,7 +98,7 @@ export default function ApiReferencePage() {
                         GET https://gitpulse.vercel.app/api/cards/streak?username=PranavKale03
                     </p>
                 </div>
-            </section>
-        </div>
+            </motion.section>
+        </motion.div>
     );
 }

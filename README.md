@@ -2,11 +2,11 @@
 
 > **Dynamically generated stats, streaks, and trophies for your GitHub Profile README.**
 
-![GitHub Stats](https://git-state.vercel.app/api/stats?user=pranavkale)
-![GitHub Streak](https://git-state.vercel.app/api/streak?user=pranavkale)
-![GitHub Trophies](https://git-state.vercel.app/api/trophies?user=pranavkale)
+![GitHub Stats](https://gitspulse.vercel.app/api/stats?user=PranavKale03)
+![GitHub Streak](https://gitspulse.vercel.app/api/streak?user=PranavKale03)
+![GitHub Trophies](https://gitspulse.vercel.app/api/trophies?user=PranavKale03)
 
-_(Replace `pranavkale` with your GitHub username to see your stats!)_
+_(Replace `PranavKale03` with your GitHub username to see your stats!)_
 
 ## 🚀 Features
 
@@ -23,19 +23,19 @@ Copy and paste the following into your GitHub Profile `README.md`.
 ### 1. Stats Card
 
 ```md
-![GitHub Stats](https://your-domain.vercel.app/api/stats?user=YOUR_USERNAME)
+![GitHub Stats](https://gitspulse.vercel.app/api/stats?user=YOUR_USERNAME)
 ```
 
 ### 2. Streak Card
 
 ```md
-![GitHub Streak](https://your-domain.vercel.app/api/streak?user=YOUR_USERNAME)
+![GitHub Streak](https://gitspulse.vercel.app/api/streak?user=YOUR_USERNAME)
 ```
 
 ### 3. Trophies
 
 ```md
-![GitHub Trophies](https://your-domain.vercel.app/api/trophies?user=YOUR_USERNAME)
+![GitHub Trophies](https://gitspulse.vercel.app/api/trophies?user=YOUR_USERNAME)
 ```
 
 ---
@@ -47,14 +47,14 @@ Want to run your own instance? It's easy!
 ### 1. Clone the Repo
 
 ```bash
-git clone https://github.com/yourusername/git-state.git
+git clone https://github.com/PranavKale03/git-state.git
 cd git-state
 ```
 
 ### 2. Install Dependencies
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### 3. Environment Variables
@@ -70,7 +70,7 @@ GITHUB_TOKEN=your_github_pat_token
 ### 4. Run Locally
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 Visit `http://localhost:3000/api/stats?user=yourusername`.

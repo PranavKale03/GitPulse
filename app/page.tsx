@@ -7,6 +7,8 @@ import { Hero } from '@/components/hero';
 import { LivePreview } from '@/components/live-preview';
 import { Features } from '@/components/features';
 import { Footer } from '@/components/footer';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 export default function Home() {
   const [username, setUsername] = useState('PranavKale03');
@@ -32,13 +34,14 @@ export default function Home() {
             <p className="text-gray-400 text-lg mb-8">
               GitPulse is fully open source. Feature requests, bug reports, and pull requests are welcome.
             </p>
-            <a
-              href="https://github.com/PranavKale03/git-state"
-              target="_blank"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-black font-semibold hover:bg-gray-200 transition-colors"
-            >
-              Contribute on GitHub
-            </a>
+            <Button asChild className='px-6 py-6 text-md'>
+              <Link
+                href="https://github.com/PranavKale03/GitPulse"
+                target="_blank"
+              >
+                Contribute on GitHub
+              </Link>
+            </Button>
           </div>
         </section>
       </main>

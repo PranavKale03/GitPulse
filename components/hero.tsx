@@ -2,12 +2,12 @@
 "use client";
 
 import { useState } from 'react';
-import { ArrowRight, Github } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
 
 export function Hero({ onUserUpdate }: { onUserUpdate: (username: string) => void }) {
-    const [username, setUsername] = useState('pranavkale');
+    const [username, setUsername] = useState('PranavKale03');
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -38,21 +38,23 @@ export function Hero({ onUserUpdate }: { onUserUpdate: (username: string) => voi
                         Generate beautiful GitHub stats, streaks, and badges for your profile README in seconds. Open source and free forever.
                     </p>
 
-                    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
-                        <input
-                            type="text"
-                            placeholder="Enter GitHub Username..."
-                            value={username}
-                            onChange={(e) => setUsername(e.target.value)}
-                            className="px-6 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--electric-blue)] transition-all flex-1"
-                        />
-                        <button
-                            type="submit"
-                            className="px-8 py-4 rounded-xl bg-[var(--electric-blue)] hover:bg-[var(--electric-blue)]/90 text-white font-semibold transition-all shadow-[0_0_20px_rgba(37,99,235,0.5)] flex items-center justify-center gap-2 group"
-                        >
-                            Generate
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </button>
+                    <form onSubmit={handleSubmit} className="relative max-w-md mx-auto w-full">
+                        <div className="relative">
+                            <Input
+                                type="text"
+                                className="w-full px-6 py-4 h-14 rounded-full bg-white/5 border border-white/10 text-white placeholder:text-gray-500 pr-36 focus-visible:ring-1 focus-visible:ring-[var(--electric-blue)] focus-visible:border-[var(--electric-blue)]"
+                                placeholder="Enter GitHub Username..."
+                                value={username}
+                                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setUsername(e.target.value)}
+                            />
+                            <Button
+                                type="submit"
+                                className="absolute right-1.5 top-1.5 bottom-1.5 rounded-full bg-[var(--electric-blue)] hover:bg-[var(--electric-blue)]/80 text-white shadow-[0_0_15px_rgba(37,99,235,0.4)] backdrop-blur-md border border-white/20 px-6 h-auto"
+                            >
+                                Generate
+                                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                            </Button>
+                        </div>
                     </form>
                 </div>
             </div>

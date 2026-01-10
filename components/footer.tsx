@@ -14,13 +14,13 @@ export function Footer() {
                     </div>
 
                     <div className="flex gap-6 text-sm text-gray-400">
-                        <Link href="#" className="hover:text-white transition-colors">Docs</Link>
+                        <Link href="/docs" className="hover:text-white transition-colors">Docs</Link>
                         <Link href="#" className="hover:text-white transition-colors">API</Link>
-                        <Link href="https://github.com/pranavkale/git-state" className="hover:text-white transition-colors">GitHub</Link>
+                        <Link href="https://github.com/PranavKale03/GitPulse" className="hover:text-white transition-colors">GitHub</Link>
                     </div>
 
                     <div className="flex gap-4">
-                        <a href="https://github.com/pranavkale/git-state" target="_blank" className="text-gray-400 hover:text-white transition-colors">
+                        <a href="https://github.com/PranavKale03/GitPulse" target="_blank" className="text-gray-400 hover:text-white transition-colors">
                             <Github className="w-5 h-5" />
                         </a>
                     </div>
@@ -28,7 +28,7 @@ export function Footer() {
 
                 <div className="mt-8 text-center text-sm text-gray-500">
                     <p>Designed and Developed by Beyond Zero</p>
-                    <p className="mt-2">Copyright © 2026 Pranav Kale. Open Source under MIT License.</p>
+                    <p className="mt-2">Copyright © {new Date().getFullYear()} Pranav Kale. Open Source under MIT License.</p>
                 </div>
             </div>
         </footer>

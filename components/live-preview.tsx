@@ -1,104 +1,140 @@
-
 "use client";
 
-import { useState } from 'react';
-import { Copy, Check, ExternalLink } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import Image from 'next/image';
+import { useState } from "react";
+import { Copy, Check, ExternalLink, CheckCheck } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "./ui/button";
 
 interface PreviewProps {
-    username: string;
+  username: string;
 }
 
 export function LivePreview({ username }: PreviewProps) {
-    const [activeTab, setActiveTab] = useState<'stats' | 'streak' | 'trophies'>('stats');
-    const [copied, setCopied] = useState(false);
+  const [activeTab, setActiveTab] = useState("stats");
+  const [copied, setCopied] = useState(false);
 
-    // Update these URLs to match your deployed domain or localhost
-    const baseUrl = "https://git-state.vercel.app/api";
-    // const baseUrl = "http://localhost:3000/api";
+  // Update these URLs to match your deployed domain or localhost
+  const baseUrl = "https://gitspulse.vercel.app/api";
 
-    const getImageUrl = (type: string) => `${baseUrl}/${type}?user=${username}`;
+  const getImageUrl = (type: string) => `${baseUrl}/${type}?user=${username}`;
 
-    const copyMarkdown = () => {
-        const markdown = `[![GitHub ${activeTab}](${getImageUrl(activeTab)})](https://github.com/${username})`;
-        navigator.clipboard.writeText(markdown);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
+  const copyMarkdown = () => {
+    const markdown = `[![GitHub ${activeTab}](${getImageUrl(
+      activeTab
+    )})](https://github.com/${username})`;
+    navigator.clipboard.writeText(markdown);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
-    return (
-        <section id="preview" className="py-20 relative">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col items-center gap-8">
-                    <div className="flex gap-2 p-1 rounded-lg bg-white/5 border border-white/10">
-                        {['stats', 'streak', 'trophies'].map((tab) => (
-                            <button
-                                key={tab}
-                                onClick={() => setActiveTab(tab as any)}
-                                className={cn(
-                                    "px-4 py-2 rounded-md text-sm font-medium capitalize transition-all",
-                                    activeTab === tab
-                                        ? "bg-[var(--electric-blue)] text-white shadow-lg"
-                                        : "text-gray-400 hover:text-white hover:bg-white/5"
-                                )}
-                            >
-                                {tab}
-                            </button>
-                        ))}
-                    </div>
+  const tabs = ["stats", "streak", "trophies"];
 
-                    <div className="relative group w-full max-w-2xl mx-auto">
-                        {/* Glass Card Container */}
-                        <div className="glass-card p-8 rounded-2xl flex items-center justify-center min-h-[300px] relative overflow-hidden">
-                            <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
+  return (
+    <section id="preview" className="py-20 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center gap-8">
+          <Tabs
+            value={activeTab}
+            onValueChange={setActiveTab}
+            className="relative z-10 w-full items-center"
+          >
+            <TabsList className="relative h-14 items-center justify-center rounded-full bg-white/1 border border-white/5 px-2">
+              {tabs.map((tab) => (
+                <TabsTrigger
+                  key={tab}
+                  value={tab}
+                  className={cn(
+                    "relative h-10 px-8 rounded-full text-sm font-medium transition-colors outline-none cursor-pointer",
+                    "data-[state=active]:text-white text-gray-400 hover:text-white",
+                    "bg-transparent data-[state=active]:bg-transparent shadow-none"
+                  )}
+                >
+                  <span className="relative z-10 capitalize">{tab}</span>
+                  {activeTab === tab && (
+                    <motion.div
+                      layoutId="active-tab-indicator"
+                      className="absolute inset-0 rounded-full bg-[var(--electric-blue)]"
+                      transition={{
+                        type: "spring",
+                        bounce: 0.2,
+                        duration: 0.6,
+                      }}
+                    />
+                  )}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
 
-                            {/* Image Preview */}
-                            <div className="relative z-10 transition-transform duration-300 group-hover:scale-[1.02]">
-                                {/* Use standard img tag for SVG from API to avoid next/image complexity with external non-configured domains initially, though local works */}
-                                <img
-                                    src={getImageUrl(activeTab)}
-                                    alt={`${username} ${activeTab}`}
-                                    className="rounded-lg shadow-2xl max-w-full"
-                                />
-                            </div>
+          <div className="relative group w-full max-w-2xl mx-auto">
+            {/* Glass Card Container */}
+            <div className="glass-card p-8 rounded-3xl flex items-center justify-center min-h-[300px] relative overflow-hidden border border-white/10 bg-gradient-to-b from-white/5 to-transparent backdrop-blur-xl">
+              <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
 
-                            {/* Actions */}
-                            <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                <button
-                                    onClick={copyMarkdown}
-                                    className="p-2 rounded-lg bg-black/50 hover:bg-black/70 text-white backdrop-blur-md border border-white/10 transition-colors"
-                                    title="Copy Markdown"
-                                >
-                                    {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
-                                </button>
-                                <a
-                                    href={`https://github.com/${username}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="p-2 rounded-lg bg-black/50 hover:bg-black/70 text-white backdrop-blur-md border border-white/10 transition-colors"
-                                >
-                                    <ExternalLink className="w-4 h-4" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+              {/* Image Preview */}
+              <div className="relative z-10 transition-transform duration-300 group-hover:scale-[1.02]">
+                <motion.img
+                  key={activeTab}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3 }}
+                  src={getImageUrl(activeTab)}
+                  alt={`${username} ${activeTab}`}
+                  className="rounded-lg shadow-2xl max-w-full"
+                />
+              </div>
 
-                    <div className="max-w-xl mx-auto w-full">
-                        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-sm text-gray-400 border border-white/10 overflow-x-auto relative group/code">
-                            <code className="text-nowrap block">
-                                [![GHz {activeTab}]({getImageUrl(activeTab)})](https://github.com/{username})
-                            </code>
-                            <button
-                                onClick={copyMarkdown}
-                                className="absolute top-2 right-2 p-1.5 rounded-md bg-white/10 hover:bg-white/20 text-white transition-colors opacity-0 group-hover/code:opacity-100"
-                            >
-                                {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                            </button>
-                        </div>
-                    </div>
-                </div>
+              {/* Actions */}
+              <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                <button
+                  onClick={copyMarkdown}
+                  className="p-2 rounded-full bg-black/50 hover:bg-black/70 text-white backdrop-blur-md border border-white/10 transition-colors"
+                  title="Copy Markdown"
+                >
+                  {copied ? (
+                    <CheckCheck className="w-4 h-4 text-green-400" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )}
+                </button>
+                <a
+                  href={`https://github.com/${username}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-full bg-black/50 hover:bg-black/70 text-white backdrop-blur-md border border-white/10 transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
             </div>
-        </section>
-    );
+          </div>
+
+          <div className="max-w-xl mx-auto w-full">
+            <div className="bg-black/40 backdrop-blur-md rounded-full px-2 py-2 pl-4 font-mono text-sm text-gray-400 border border-white/10 flex items-center justify-between relative group/code gap-4 shadow-lg">
+              <div className="overflow-x-auto no-scrollbar mask-gradient flex-1">
+                <code className="text-nowrap whitespace-nowrap">
+                  [![GitHub {activeTab}]({getImageUrl(activeTab)}
+                  )](https://github.com/{username})
+                </code>
+              </div>
+              <Button
+                size="icon-lg"
+                variant="outline"
+                onClick={copyMarkdown}
+                className="rounded-full bg-white/1 hover:bg-white/5 border border-white/5 backdrop-blur-md transition-all"
+              >
+                {copied ? (
+                  <CheckCheck className="w-4 h-4 text-green-400" />
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

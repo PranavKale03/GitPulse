@@ -12,7 +12,7 @@ interface PreviewProps {
 }
 
 export function LivePreview({ username }: PreviewProps) {
-  const [activeTab, setActiveTab] = useState("trophies");
+  const [activeTab, setActiveTab] = useState("stats");
   const [copied, setCopied] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);

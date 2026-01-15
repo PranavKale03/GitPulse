@@ -62,7 +62,7 @@ pnpm install
 Create a `.env.local` file in the root directory and add your GitHub Token.
 
 ```env
-GITHUB_TOKEN=your_github_pat_token
+GITHUB_TOKEN  =  your_github_pat_token
 ```
 
 > **Note**: Generate a [GitHub Personal Access Token](https://github.com/settings/tokens) with `repo` and `user` scopes.

@@ -2,9 +2,21 @@
 
 > **Dynamically generated stats, streaks, and trophies for your GitHub Profile README.**
 
-![GitHub Stats](https://gitspulse.vercel.app/api/stats?user=PranavKale03)
-![GitHub Streak](https://gitspulse.vercel.app/api/streak?user=PranavKale03)
-![GitHub Trophies](https://gitspulse.vercel.app/api/trophies?user=PranavKale03)
+<p align="center">
+  <img src="https://gitspulse.vercel.app/api/stats?user=PranavKale03">
+</p>
+
+---
+
+<p align="center">
+  <img src="https://gitspulse.vercel.app/api/streak?user=PranavKale03">
+</p>
+
+---
+
+<p align="center">
+  <img src="https://gitspulse.vercel.app/api/trophies?user=PranavKale03">
+</p>
 
 _(Replace `PranavKale03` with your GitHub username to see your stats!)_
 

@@ -12,6 +12,7 @@ export function Hero({
   onUserUpdate: (username: string) => void;
 }) {
   const [username, setUsername] = useState("PranavKale03");
+  const [isHovered, setIsHovered] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,8 +24,12 @@ export function Hero({
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background gradients */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-[var(--electric-blue)]/20 rounded-full blur-[120px] -z-10" />
-      <div className="absolute top-20 right-0 w-[800px] h-[400px] bg-[var(--neon-purple)]/10 rounded-full blur-[100px] -z-10" />
+      {/* Black background (Base) */}
+      <div className="absolute inset-0 z-0 h-full w-full bg-[#000000] bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]" />
+
+      {/* Grid (Overlay, above blobs) */}
+      <div className="absolute inset-0 z-0 h-full w-full bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-20">
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -32,17 +37,53 @@ export function Hero({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sm text-gray-400 mb-6"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sm mb-6"
           >
             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            Live Preview Available
+            <motion.span
+              animate={{ backgroundPosition: ["0% 0%", "-200% 0%"] }}
+              transition={{ repeat: Infinity, duration: 2.5, ease: "linear" }}
+              style={{
+                backgroundImage: "linear-gradient(110deg, #9ca3af 45%, #ffffff 50%, #9ca3af 55%)",
+                backgroundSize: "250% 100%",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+                color: "transparent",
+                display: "inline-block"
+              }}
+            >
+              Live Preview Available
+            </motion.span>
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-5xl md:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-500"
+            animate={{
+              opacity: 1,
+              y: 0,
+              backgroundPosition: isHovered ? ["0% 0%", "-200% 0%"] : "0% 0%"
+            }}
+            transition={{
+              duration: 0.5,
+              delay: 0.3,
+              backgroundPosition: {
+                duration: 2.5,
+                repeat: Infinity,
+                ease: "linear"
+              }
+            }}
+            onHoverStart={() => setIsHovered(true)}
+            onHoverEnd={() => setIsHovered(false)}
+            style={isHovered ? {
+              backgroundImage: "linear-gradient(110deg, #9ca3af 45%, #ffffff 50%, #9ca3af 55%)",
+              backgroundSize: "250% 100%",
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              color: "transparent",
+              display: "inline-block"
+            } : {}}
+            className="text-5xl md:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-500 inline-block cursor-default"
           >
             Visualize the Pulse of Your GitHub.
           </motion.h1>

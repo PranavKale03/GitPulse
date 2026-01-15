@@ -12,17 +12,19 @@ interface PreviewProps {
 }
 
 export function LivePreview({ username }: PreviewProps) {
-  const [activeTab, setActiveTab] = useState("stats");
+  const [activeTab, setActiveTab] = useState("trophies");
   const [copied, setCopied] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
   const [origin, setOrigin] = useState("https://gitspulse.vercel.app");
   const imgRef = useRef<HTMLImageElement>(null);
+  const [timestamp, setTimestamp] = useState(0);
 
   // Avoid hydration mismatch by setting origin only on client side
   useEffect(() => {
     if (typeof window !== "undefined") {
       setOrigin(window.location.origin);
+      setTimestamp(Date.now());
     }
   }, []);
 
@@ -40,10 +42,11 @@ export function LivePreview({ username }: PreviewProps) {
   }, [username, activeTab]);
 
   const getImageUrl = (type: string) => {
+    const ts = timestamp ? `&t=${timestamp}` : '';
     if (type === 'trophies') {
-      return `/api/trophies?username=${username}`;
+      return `/api/trophies?username=${username}${ts}`;
     }
-    return `/api/cards/${type}?username=${username}&theme=dark`;
+    return `/api/cards/${type}?username=${username}&theme=dark${ts}`;
   };
 
   const copyMarkdown = () => {

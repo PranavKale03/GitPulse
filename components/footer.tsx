@@ -47,6 +47,8 @@ export function Footer() {
                   width={30}
                   height={30}
                   className="w-8 h-8 rounded-lg"
+                  loading="eager"
+                  priority
                 />
               </div>
               <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">

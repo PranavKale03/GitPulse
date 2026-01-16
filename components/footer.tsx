@@ -95,7 +95,7 @@ export function Footer() {
               <ul className="space-y-3 text-sm text-gray-400">
                 <li>
                   <Link
-                    href="#"
+                    href="/privacy"
                     className="hover:text-[var(--electric-blue)] transition-colors"
                   >
                     Privacy Policy
@@ -103,7 +103,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="#"
+                    href="/terms"
                     className="hover:text-[var(--electric-blue)] transition-colors"
                   >
                     Terms of Service

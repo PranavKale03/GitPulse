@@ -1,7 +1,9 @@
 "use client";
 
+
 import { useState, useEffect, useRef } from "react";
-import { Copy, Check, ExternalLink, CheckCheck, Loader } from "lucide-react";
+import { Copy, ExternalLink, CheckCheck, Loader } from "lucide-react";
+import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -54,6 +56,11 @@ export function LivePreview({ username }: PreviewProps) {
     const markdown = `[![GitHub ${activeTab}](${fullUrl})](https://github.com/${username})`;
     navigator.clipboard.writeText(markdown);
     setCopied(true);
+    confetti({
+      particleCount: 100,
+      spread: 80,
+      origin: { y: 0.8 }
+    });
     setTimeout(() => setCopied(false), 2000);
   };
 

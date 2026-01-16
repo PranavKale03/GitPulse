@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Book, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 export function Navbar() {
   return (
@@ -17,23 +18,14 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[var(--electric-blue)] to-[var(--neon-purple)] flex items-center justify-center">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-white"
-                >
-                  <path d="M2 12h5" />
-                  <path d="M17 12h5" />
-                  <path d="M7 12a5 5 0 0 1 5-5" />
-                  <path d="M12 17a5 5 0 0 1-5-5" />
-                </svg>
+              <div className="">
+                <Image
+                  src="/Logo.png"
+                  alt="Logo"
+                  width={30}
+                  height={30}
+                  className="w-8 h-8 rounded-lg"
+                />
               </div>
               <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
                 GitPulse

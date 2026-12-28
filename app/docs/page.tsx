@@ -1,77 +1,36 @@
+import Link from "next/link";
+import { CodeBlock } from "@/components/copy";
+import { pageMeta } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 
-"use client";
-
-import { motion } from "framer-motion";
+export const metadata = pageMeta(
+  "/docs",
+  "Docs: GitHub README cards",
+  "What the GitPulse stats, streak and trophy cards show, how to add one to your GitHub profile README, and how often they update.",
+);
 
 export default function DocsPage() {
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.2
-            }
-        }
-    };
+  return (
+    <>
+      <h1>GitPulse docs</h1>
+      <p className="lede">Everything you need to show your GitHub activity on your profile.</p>
 
-    const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: {
-            y: 0,
-            opacity: 1,
-            transition: {
-                duration: 0.5
-            }
-        }
-    };
+      <h2>What GitPulse does</h2>
+      <p>
+        GitPulse turns a GitHub username into SVG cards you can embed in a README. There are three: <b>stats</b>{" "}
+        (repositories, stars and commits), <b>streak</b> (your current run of days with a contribution) and{" "}
+        <b>trophies</b> (milestones you’ve reached). There’s nothing to install and no account to create.
+      </p>
 
-    return (
-        <motion.div
-            className="space-y-8"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-        >
-            <motion.div variants={itemVariants}>
-                <h1 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-                    Welcome to GitPulse Docs
-                </h1>
-                <p className="text-xl text-muted-foreground">
-                    Everything you need to showcase your GitHub profile stats with style.
-                </p>
-            </motion.div>
+      <h2>Quick example</h2>
+      <p>Paste this line into your profile README and replace <code>yourname</code> with your GitHub username.</p>
+      <CodeBlock code={`![GitHub stats](${SITE_URL}/api/cards/stats?username=yourname)`} />
 
-            <motion.section variants={itemVariants}>
-                <h2 className="text-2xl font-semibold mb-4 text-white">What is GitPulse?</h2>
-                <p className="text-gray-400 leading-relaxed mb-4">
-                    GitPulse is a developer-first tool that generates dynamic, beautiful SVG cards for your GitHub profile README.
-                    Unlike other stats generators, we prioritize aesthetics, performance, and simplicity.
-                    Our cards are designed to look premium in both dark and light modes.
-                </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
-                    <div className="p-6 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-                        <h3 className="font-semibold text-white mb-2">⚡ Real-time Stats</h3>
-                        <p className="text-sm text-gray-400">Fetches fresh data from GitHub API on every request (cached for performance).</p>
-                    </div>
-                    <div className="p-6 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-                        <h3 className="font-semibold text-white mb-2">🎨 Themeable</h3>
-                        <p className="text-sm text-gray-400">Choose from built-in themes or customize every color via query parameters.</p>
-                    </div>
-                </div>
-            </motion.section>
-
-            <motion.section variants={itemVariants}>
-                <h2 className="text-2xl font-semibold mb-4 text-white">Quick Example</h2>
-                <div className="bg-black border border-white/10 rounded-lg p-4 overflow-x-auto">
-                    <code className="text-sm text-[var(--electric-blue)]">
-                        ![GitPulse Stats](https://gitpulse.io/api/cards/stats?username=yourname&theme=neon)
-                    </code>
-                </div>
-                <p className="mt-4 text-gray-400">
-                    Copy the line above, replace <code>yourname</code> with your GitHub username, and paste it into your profile README.
-                </p>
-            </motion.section>
-        </motion.div>
-    );
+      <h2>How fresh the numbers are</h2>
+      <p>
+        Cards update on their own. GitPulse keeps GitHub data for an hour, so a new commit can take about that long to
+        show up. See the <Link href="/docs/faq">FAQ</Link> for more.
+      </p>
+    </>
+  );
 }

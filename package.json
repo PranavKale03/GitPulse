@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node lib/cards.test.mjs && node lib/designs.test.mjs"
+    "test": "node lib/cards.test.mjs && node lib/designs.test.mjs && node lib/badge.test.mjs"
   },
   "dependencies": {
     "@upstash/ratelimit": "^2.0.7",

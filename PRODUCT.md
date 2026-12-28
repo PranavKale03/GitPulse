@@ -30,11 +30,11 @@ Better-looking cards. The visual quality of the cards themselves is the reason t
 
 ## Capabilities and Constraints
 
-- Stats card: repositories, stars, commits. Streak card: current streak. Trophies: thresholds for stars, commits and followers.
+- Stats card: repositories, stars, followers, contributions in the last year. Streak card: current streak. Trophies: thresholds for stars, commits and followers.
 - Current card endpoints: `/api/cards/stats`, `/api/cards/streak`, `/api/trophies`. The older `/api/stats` and `/api/streak` stay supported because people have pasted them into READMEs.
-- Stats and streak cards have three themes (`dark`, `light`, `neon`) and hex overrides (`bg`, `border`, `title`, `text`, `accent`, `icon`). Trophies accept no theme.
-- "Total Commits" is GitHub's contribution-calendar total (about the last year, all contribution types), not lifetime commits.
-- The stats card's "A++" grade and its ring are hardcoded, identical for every user. Do not present them as a computed score. Whether to calculate or remove them is undecided.
+- All three cards accept seven themes and hex overrides (`bg`, `border`, `title`, `text`, `accent`, `icon`). `dark`, `light` and `neon` share the classic layout; `route`, `skyline`, `ledger` and `blueprint` have their own, drawn from real contribution data.
+- "Contributions" is GitHub's contribution-calendar total (about the last year, all contribution types), not lifetime commits.
+- The classic stats card's ring is the share of days in the last year with a contribution. No card gives a grade.
 - GitHub data is cached for one hour, so "real-time" is not literally accurate.
 - The documented limit of 60 requests per hour per IP exists in code but is not applied to any route.
 - Self-hosting requires a `GITHUB_TOKEN`; Upstash Redis is optional.

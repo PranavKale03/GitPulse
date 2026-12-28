@@ -10,13 +10,13 @@ export const metadata = pageMeta(
 
 const OPTIONS = [
   ["username", "Required", "GitHub username."],
-  ["theme", "dark", "dark, light or neon."],
+  ["theme", "dark", "dark, light, neon, route, skyline, ledger or blueprint."],
   ["bg", "From theme", "Background colour."],
   ["border", "From theme", "Border colour."],
   ["title", "From theme", "Title colour."],
   ["text", "From theme", "Label colour."],
   ["accent", "From theme", "Colour of the numbers."],
-  ["icon", "From theme", "Icon colour. Stats card only."],
+  ["icon", "From theme", "Icon colour on the stats card. Stops, buildings or outlines in some designs."],
 ];
 
 export default function ApiReferencePage() {
@@ -27,7 +27,7 @@ export default function ApiReferencePage() {
       <p className="lede">Each card is a GET request that returns an SVG image. No key is needed.</p>
 
       <h2>Stats card</h2>
-      <p>Public repositories, stars on your own repositories, and commits.</p>
+      <p>Public repositories, stars on your own repositories, followers, and contributions in the last year.</p>
       <CodeBlock code={`${SITE_URL}/api/cards/stats?username=yourname`} />
 
       <h2>Streak card</h2>
@@ -35,10 +35,10 @@ export default function ApiReferencePage() {
       <CodeBlock code={`${SITE_URL}/api/cards/streak?username=yourname`} />
 
       <h2>Trophies card</h2>
-      <p>The milestones you’ve reached. It takes only <code>username</code>.</p>
+      <p>The milestones you’ve reached. It takes the same options as the others.</p>
       <CodeBlock code={`${SITE_URL}/api/trophies?username=yourname`} />
 
-      <h2>Options for stats and streak</h2>
+      <h2>Options</h2>
       <p>Colours are hex values without the <code>#</code>, such as <code>e8461e</code>.</p>
       <div className="table" tabIndex={0} role="region" aria-label="Card options">
         <table>

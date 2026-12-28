@@ -16,11 +16,8 @@ export const toUsername = (s: string) =>
 
 export function cardPath(card: Card, user: string, theme = "dark", overrides: Overrides = {}) {
   const query = new URLSearchParams({ username: user });
-  // The trophies card has a single style, so it takes no theme.
-  if (card !== "trophies") {
-    if (theme !== "dark") query.set("theme", theme);
-    for (const [key, value] of Object.entries(overrides)) query.set(key, value.replace("#", ""));
-  }
+  if (theme !== "dark") query.set("theme", theme);
+  for (const [key, value] of Object.entries(overrides)) query.set(key, value.replace("#", ""));
   return `${card === "trophies" ? "/api/trophies" : `/api/cards/${card}`}?${query}`;
 }
 

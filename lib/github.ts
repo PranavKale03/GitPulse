@@ -5,6 +5,8 @@ if (!GITHUB_TOKEN) {
   throw new Error("Missing GITHUB_TOKEN environment variable");
 }
 
+const NOT_FOUND = "GitHub user not found. Check the username in the card address.";
+
 export async function fetchGitHubUser(username: string) {
   const res = await fetch(`https://api.github.com/users/${username}`, {
     headers: {
@@ -13,6 +15,7 @@ export async function fetchGitHubUser(username: string) {
     next: { revalidate: 3600 },
   });
 
+  if (res.status === 404) throw new Error(NOT_FOUND);
   if (!res.ok) {
     throw new Error(`Failed to fetch user data: ${res.statusText}`);
   }
@@ -54,6 +57,7 @@ export async function fetchGitHubContributions(username: string) {
   }
 
   const data = await res.json();
+  if (!data.data?.user) throw new Error(data.errors?.[0]?.type === "NOT_FOUND" ? NOT_FOUND : "GitHub didn’t return this data. Try again shortly.");
   return data.data.user.contributionsCollection.contributionCalendar;
 }
 
@@ -123,11 +127,13 @@ export async function fetchTotalStars(username: string) {
   }
 
   const data = await res.json();
+  if (!data.data?.user) throw new Error(data.errors?.[0]?.type === "NOT_FOUND" ? NOT_FOUND : "GitHub didn’t return this data. Try again shortly.");
   const repos = data.data.user.repositories.nodes;
   return repos.reduce((acc: number, repo: any) => acc + repo.stargazers.totalCount, 0);
 }
 
-export async function fetchTotalCommits(username: string) {
-  const calendar = await fetchGitHubContributions(username);
-  return calendar.totalContributions;
-}
+type Calendar = { weeks: { contributionDays: { contributionCount: number; date: string }[] }[] };
+
+/** Every day in the calendar, oldest first. */
+export const calendarDays = (calendar: Calendar) =>
+  calendar.weeks.flatMap((w) => w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount })));

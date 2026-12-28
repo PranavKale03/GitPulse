@@ -10,6 +10,14 @@ import { DEFAULT_USER, SITE_URL } from "@/lib/site";
 import { themes } from "@/lib/themes";
 import { calculateTrophies } from "@/lib/trophies";
 
+/** Where the Route design's own line meets the left and right edge of each card, as a share of its height. */
+const PORTS: Record<Card, { enter: number; leave: number }> = {
+  stats: { enter: 130 / 190, leave: 94 / 190 },
+  streak: { enter: 144 / 190, leave: 144 / 190 },
+  trophies: { enter: 150 / 250, leave: 150 / 250 },
+};
+const HERO_THEME = "route";
+
 const noop = () => () => {};
 const useOrigin = () => useSyncExternalStore(noop, () => window.location.origin, () => SITE_URL);
 
@@ -48,7 +56,9 @@ function Maker({ user, setUser }: { user: string; setUser: (user: string) => voi
   const request = useRef(0);
   const [draft, setDraft] = useState(user);
   const [card, setCard] = useState<Card>("stats");
-  const [shown, setShown] = useState({ src: cardPath("stats", user), alt: `GitHub stats card for ${user}` });
+  // The switch answers the click at once; `card` follows when the new card has arrived.
+  const [picked, setPicked] = useState<Card>("stats");
+  const [shown, setShown] = useState({ src: cardPath("stats", user, HERO_THEME), alt: `GitHub stats card for ${user}` });
   const [ratio, setRatio] = useState(420 / 190);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -57,14 +67,15 @@ function Maker({ user, setUser }: { user: string; setUser: (user: string) => voi
   const name = toUsername(draft);
   const valid = isUsername(name);
 
-  async function show(nextUser: string, nextCard: Card, from: string) {
+  async function show(nextUser: string, nextCard: Card) {
     const id = ++request.current;
     setBusy(true);
+    setPicked(nextCard);
     setError("");
     try {
       const [svg] = await Promise.all([
-        loadCard(cardPath(nextCard, nextUser)),
-        route.current?.travel(from, nextCard),
+        loadCard(cardPath(nextCard, nextUser, HERO_THEME)),
+        route.current?.travel("start", "card"),
       ]);
       if (id !== request.current) return;
       setShown({ src: toSrc(svg), alt: `GitHub ${nextCard} card for ${nextUser}` });
@@ -72,6 +83,7 @@ function Maker({ user, setUser }: { user: string; setUser: (user: string) => voi
       setCard(nextCard);
     } catch (e) {
       if (id !== request.current) return;
+      setPicked(card);
       setError(
         e instanceof Error && e.message === "missing"
           ? `GitHub has no user called ${nextUser}. Check the spelling.`
@@ -87,15 +99,15 @@ function Maker({ user, setUser }: { user: string; setUser: (user: string) => voi
     setDraft(name);
     if (!name) return setError("Enter your GitHub username.");
     if (!isUsername(name)) return setError("Usernames use only letters, numbers and single hyphens.");
-    show(name, card, "start");
+    show(name, card);
   }
 
   const owner = valid ? name : user;
-  const markdown = cardMarkdown(origin, card, owner);
+  const markdown = cardMarkdown(origin, card, owner, cardPath(card, owner, HERO_THEME));
 
   return (
     <section className="shell maker" aria-label="Make a card">
-      <RouteLine ref={route} />
+      <RouteLine ref={route} {...PORTS[card]} />
       <div className="maker-intro">
         <h1>Put your GitHub on your profile.</h1>
         <p>Stats, streak and trophy cards for your README. Free and open source.</p>
@@ -125,13 +137,12 @@ function Maker({ user, setUser }: { user: string; setUser: (user: string) => voi
       </div>
 
       <div className="maker-card">
-        <fieldset className="stops" data-route="stops">
+        <fieldset className="switch" style={{ "--at": CARDS.findIndex(({ id }) => id === picked) } as CSSProperties}>
           <legend className="sr-only">Card</legend>
           {CARDS.map(({ id, label }) => (
             <label key={id}>
-              <input type="radio" name="card" value={id} checked={card === id} onChange={() => show(owner, id, card)} />
+              <input type="radio" name="card" value={id} checked={picked === id} onChange={() => show(owner, id)} />
               <span>{label}</span>
-              <i data-stop={id} />
             </label>
           ))}
         </fieldset>
@@ -154,7 +165,7 @@ function Maker({ user, setUser }: { user: string; setUser: (user: string) => voi
           text={markdown}
           label="Copy markdown"
           disabled={!valid}
-          onCopy={() => (name === user ? route.current?.travel(card, "end") : show(name, card, "start"))}
+          onCopy={() => (name === user ? route.current?.travel("card", "end") : show(name, card))}
         />
       </div>
       <p className="next-stop">
@@ -195,11 +206,11 @@ function ReadmePreview({ user }: { user: string }) {
   return (
     <section className="station readme" aria-labelledby="readme-title">
       <h2 id="readme-title">See it where it will live</h2>
-      <p className="lede">Your cards sit on a GitHub page, so check them there. Pick a theme or set your own colours.</p>
+      <p className="lede">Your cards sit on a GitHub page, so check them there. Pick a design or set your own colours.</p>
       <div className="readme-grid">
         <div className="controls">
           <fieldset className="segments">
-            <legend>Theme</legend>
+            <legend>Design</legend>
             {Object.keys(themes).map((name) => (
               <label key={name}>
                 <input
@@ -245,7 +256,6 @@ function ReadmePreview({ user }: { user: string }) {
             ))}
           </fieldset>
           <CodeBlock wrap code={markdown} label={which === "all" ? "Copy all three cards" : `Copy ${which} card`} />
-          <p className="hint">Trophies come in one style, so themes don’t change them.</p>
         </div>
         <div className="readme-page" data-page={page} role="group" aria-label="Preview of your README on GitHub">
           <p><span>{user}</span> / README.md</p>

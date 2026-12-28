@@ -8,7 +8,7 @@
   --rule: #d2d9de;
   --line: #e8461e;
   --line-text: #b5320f;
-  --track: 12px;
+  --track: 10px;
   --gutter: clamp(20px, 5.55vw, 80px);
   --spine: 28px; /* the vertical line's centre, measured from the gutter */
   --radius: 14px;
@@ -69,7 +69,7 @@ button, label, summary { cursor: pointer; }
 
 /* Maker: username, stops, card and copy bar, joined by the measured line */
 .maker {
-  position: relative; z-index: 0; display: grid; grid-template-columns: minmax(0, 510px) minmax(0, 1fr);
+  position: relative; z-index: 0; display: grid; grid-template-columns: min(510px, 45%) minmax(0, 1fr);
   column-gap: clamp(90px, 9vw, 140px); padding-top: 56px;
 }
 .route-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
@@ -103,24 +103,28 @@ button, label, summary { cursor: pointer; }
 .field button:hover svg { translate: 4px; }
 
 .maker-card { padding-right: 52px; }
-/* The line passes through the middle of this element, which is where the rings sit. */
-.stops { position: relative; display: flex; justify-content: space-between; height: 30px; margin: 44px 0 26px; padding-inline: 4px; }
-.stops label { position: relative; width: 104px; display: grid; justify-items: center; }
-.stops label span { position: absolute; bottom: calc(100% + 5px); font-size: 1.1rem; font-weight: 600; color: var(--muted); transition: color 0.2s; }
-.stops i, .docs-nav i, .route i {
+/* Card switch: a thin track with a piece of the line that slides under the chosen card */
+.switch { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); min-width: 0; margin-bottom: 28px; box-shadow: inset 0 -2px var(--rule); }
+.switch label { position: relative; text-align: center; }
+.switch span { display: block; padding: 6px 4px 17px; font-size: 1.15rem; font-weight: 600; color: var(--muted); border-radius: 8px; transition: color 0.25s; }
+.switch label:hover span, .switch input:checked ~ span { color: var(--ink); }
+.switch input:checked ~ span { font-weight: 700; }
+.switch input:focus-visible ~ span { outline: 3px solid var(--ink); outline-offset: -3px; }
+.switch::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: calc(100% / 3); height: 6px; border-radius: 3px; background: var(--line);
+  translate: calc(var(--at) * 100%); transition: translate 0.55s var(--ease); pointer-events: none;
+}
+.docs-nav i, .route i {
   display: block; width: 30px; height: 30px; border-radius: 50%; background: var(--surface); border: 6px solid var(--ink);
   transition: background 0.35s, scale 0.45s var(--ease);
 }
-.stops input, .segments input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; width: 100%; height: 100%; }
-.stops input { inset: -34px 0 0; height: 74px; z-index: 1; }
-.stops label:hover i { scale: 1.14; }
-.stops label:hover span, .stops input:checked ~ span { color: var(--ink); }
-.stops input:checked ~ span { font-weight: 700; }
-.stops input:checked ~ i { background: var(--line); }
-.stops input:focus-visible ~ i { outline: 3px solid var(--ink); outline-offset: 4px; }
+.segments input, .switch input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; width: 100%; height: 100%; }
 
 .card-frame {
   position: relative; margin-inline: auto;
+  /* Solid behind the card, so the line doesn't show through while the next one loads. */
+  background: linear-gradient(var(--ground), var(--ground)) center / calc(100% - 4px) calc(100% - 4px) no-repeat;
+  border-radius: 2.86% / calc(2.86% * var(--ratio));
   /* Tall trophy cards scale down so the copy bar stays on screen. */
   max-width: calc(clamp(280px, 100svh - 400px, 430px) * var(--ratio));
   transition: aspect-ratio 0.6s var(--ease), max-width 0.6s var(--ease);
@@ -326,11 +330,9 @@ button, label, summary { cursor: pointer; }
 @media (max-width: 1040px) {
   :root { --track: 8px; --spine: 16px; }
   .maker { grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
-  .maker-card { padding-right: 0; margin-top: 46px; max-width: 640px; }
+  .maker-card { padding-right: 0; margin-top: 36px; max-width: 640px; }
+  .switch { margin-left: 44px; margin-bottom: 24px; }
   .card-frame { max-width: none; }
-  .stops { height: 26px; padding-inline: 34px; margin-top: 34px; }
-  .stops label { width: 76px; }
-  .stops i { width: 26px; height: 26px; border-width: 5px; }
   .copy-bar { margin-top: 48px; }
   .next-stop { padding: 20px 0 14px 44px; }
   .station { padding-left: 44px; }
@@ -356,6 +358,10 @@ button, label, summary { cursor: pointer; }
   .route li { grid-template-columns: 30px 1fr auto; gap: 16px; align-items: center; padding: 0; }
   .route li b { margin: 0; }
   .footer-top nav { grid-template-columns: repeat(2, auto); }
+}
+@media (max-width: 360px) {
+  .site-header nav { font-size: 0.88rem; }
+  .logo { font-size: 1.12rem; gap: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }

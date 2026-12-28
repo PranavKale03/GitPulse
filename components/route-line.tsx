@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 
 type Point = [number, number];
-export type RouteHandle = { travel: (from: string, to: string) => Promise<void> };
+export type Stop = "start" | "card" | "end";
+export type RouteHandle = { travel: (from: Stop, to: Stop) => Promise<void> };
 
 /** Turns right-angled waypoints into a path whose corners are 45 degree cuts with softened joints. */
 function toPath(points: Point[], cut: number) {
@@ -31,9 +32,10 @@ function toPath(points: Point[], cut: number) {
 
 /**
  * Draws the line through whatever its parent lays out. The parent marks elements with
- * data-route="input | stops | card | bar" and stops with data-stop="<id>"; positions are measured, never hardcoded.
+ * data-route="input | card | bar"; positions are measured, never hardcoded. The line goes behind the card and
+ * the Route design carries it across, so `enter` and `leave` say how far down the card its own line meets each side.
  */
-export function RouteLine({ ref }: { ref: Ref<RouteHandle> }) {
+export function RouteLine({ ref, enter, leave }: { ref: Ref<RouteHandle>; enter: number; leave: number }) {
   const svg = useRef<SVGSVGElement>(null);
   const path = useRef<SVGPathElement>(null);
   const pulse = useRef<SVGCircleElement>(null);
@@ -47,13 +49,15 @@ export function RouteLine({ ref }: { ref: Ref<RouteHandle> }) {
       const r = root.querySelector(`[data-route="${name}"]`)!.getBoundingClientRect();
       return {
         left: r.left - origin.left, right: r.right - origin.left,
-        top: r.top - origin.top, bottom: r.bottom - origin.top, midY: (r.top + r.bottom) / 2 - origin.top,
+        top: r.top - origin.top, bottom: r.bottom - origin.top,
+        midX: (r.left + r.right) / 2 - origin.left, midY: (r.top + r.bottom) / 2 - origin.top,
       };
     };
-    const input = box("input"), stops = box("stops"), card = box("card"), bar = box("bar");
+    const input = box("input"), card = box("card"), bar = box("bar");
     const style = getComputedStyle(root);
     const spine = parseFloat(style.paddingLeft) + parseFloat(style.getPropertyValue("--spine"));
-    const beside = stops.left > input.right;
+    const beside = card.left > input.right;
+    const y = (part: number) => card.top + (card.bottom - card.top) * part;
 
     // Beside the card the line returns under the form too, so leave room for its error message.
     const low = Math.max(card.bottom, beside ? input.bottom + 44 : 0);
@@ -62,23 +66,21 @@ export function RouteLine({ ref }: { ref: Ref<RouteHandle> }) {
     const points: Point[] = beside
       ? [
           [input.right - 4, input.midY],
-          [(input.right + stops.left) / 2 - 4, input.midY],
-          [(input.right + stops.left) / 2 - 4, stops.midY],
-          [bar.right - 6, stops.midY],
+          [(input.right + card.left) / 2 - 4, input.midY],
+          [(input.right + card.left) / 2 - 4, y(enter)],
+          [card.midX, y(enter)],
+          [card.midX, y(leave)],
+          [bar.right - 6, y(leave)],
           [bar.right - 6, returnY],
           [spine, returnY],
           [spine, bar.top + 4],
         ]
       : [
           [spine, input.bottom - 4],
-          [spine, stops.midY],
-          [bar.right - 24, stops.midY],
-          [bar.right - 24, returnY],
-          [spine, returnY],
           [spine, bar.top + 4],
         ];
     setD(toPath(points, beside ? 30 : 14));
-  }, []);
+  }, [enter, leave]);
 
   useEffect(() => {
     const root = svg.current!.parentElement!;
@@ -95,11 +97,11 @@ export function RouteLine({ ref }: { ref: Ref<RouteHandle> }) {
       if (!line || !dot || !root || !d || matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve();
 
       const total = line.getTotalLength();
-      const at = (name: string) => {
+      const at = (name: Stop) => {
         if (name === "start") return 0;
         if (name === "end") return total;
         const origin = root.getBoundingClientRect();
-        const r = root.querySelector(`[data-stop="${name}"]`)!.getBoundingClientRect();
+        const r = root.querySelector('[data-route="card"]')!.getBoundingClientRect();
         const x = r.left + r.width / 2 - origin.left, y = r.top + r.height / 2 - origin.top;
         let best = 0, nearest = Infinity;
         for (let l = 0; l <= total; l += 4) {

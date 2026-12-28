@@ -70,19 +70,20 @@ ${css}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <clipPath id="card"><rect width="420" height="${h}" rx="12"/></clipPath>
 <g clip-path="url(#card)"><rect width="420" height="${h}" fill="${t.bg}"/>
-${body}</g>
 <rect x=".5" y=".5" width="419" height="${h - 1}" rx="11.5" stroke="${t.borderColor}"/>
+${body}</g>
 </svg>`;
 }
 
-/* Route: the GitPulse line. Each number is a stop; the year's contributions are the climb. */
+/* Route: the GitPulse line. Each number is a stop; the year's contributions are the climb.
+   Lines overshoot the card so its edge stays solid orange where the homepage line joins it. */
 const stop = (x: number, y: number, on: boolean, t: Theme, r = 7) =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${on ? t.accentColor : t.bg}" stroke="${on ? t.iconColor : t.borderColor}" stroke-width="3"/>`;
 const routeCss = ".l{stroke-dasharray:1;animation:l .9s cubic-bezier(.16,1,.3,1)}@keyframes l{from{stroke-dashoffset:1}}";
 const route: Design = {
   stats: (d, t) => frame(t, SANS, 190, `GitHub stats for ${esc(d.user)}`, routeCss, `
 <text x="24" y="33" class="h">${clip(d.user, 38)}</text>
-<path class="l" pathLength="1" d="M0 130H236L272 94H420" stroke="${t.accentColor}" stroke-width="7" stroke-linejoin="round"/>
+<path class="l" pathLength="1" d="M-5 130H236L272 94H425" stroke="${t.accentColor}" stroke-width="8.5" stroke-linejoin="round"/>
 ${[[62, 130, num(d.repos), "Repositories"], [176, 130, num(d.stars), "Stars"], [330, 94, num(d.total), "Contributions"]].map(([x, y, n, label]) => `
 ${stop(+x, +y, true, t, 8)}<text x="${x}" y="${+y - 23}" class="n m" style="font-size:${figureSize([num(d.repos), num(d.stars), num(d.total)], 30)}px">${n}</text><text x="${x}" y="${+y + 30}" class="m">${label}</text>`).join("")}
 <text x="330" y="141" class="m">in the last year</text>`),
@@ -98,8 +99,8 @@ ${stop(+x, +y, true, t, 8)}<text x="${x}" y="${+y - 23}" class="n m" style="font
 <text x="22" y="108" class="n" style="font-size:60px">${n}</text>
 <g transform="translate(${36 + n.length * 38})"><text y="82" class="h">${d.streak ? `${d.streak === 1 ? "day" : "days"} in a row` : "No streak right now"}</text>
 <text y="102">${d.streak ? "Current streak" : "Contribute today to start one"}</text></g>
-<path d="M0 144H420" stroke="${t.borderColor}" stroke-width="7"/>
-${first < 0 ? "" : `<path class="l" pathLength="1" d="M${d.streak > days.length ? 0 : x(first)} 144H${x(last)}" stroke="${t.accentColor}" stroke-width="7"/>`}
+<path d="M-5 144H425" stroke="${t.borderColor}" stroke-width="8.5"/>
+${first < 0 ? "" : `<path class="l" pathLength="1" d="M${d.streak > days.length ? -5 : x(first)} 144H${x(last)}" stroke="${t.accentColor}" stroke-width="8.5"/>`}
 ${days.map((s, i) => `${stop(x(i), 144, s.on, t, 6)}<text x="${x(i)}" y="171" class="m s">${dateOf(s.date, { weekday: "narrow" })}</text>`).join("")}`);
   },
 

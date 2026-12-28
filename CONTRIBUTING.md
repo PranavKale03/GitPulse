@@ -19,6 +19,7 @@ Follow [Run it yourself](README.md#run-it-yourself) in the README, using your fo
 | `app/api/` | The endpoints that return cards |
 | `lib/svg.ts` | How each card is drawn |
 | `lib/themes.ts` | Built-in themes |
+| `lib/designs.ts` | Card layouts used by the route, skyline, ledger and blueprint themes |
 | `lib/trophies.ts` | Trophy names and requirements |
 | `lib/github.ts` | Requests to GitHub |
 | `app/docs/` | Documentation pages |

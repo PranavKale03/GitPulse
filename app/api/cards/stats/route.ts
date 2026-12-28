@@ -1,6 +1,6 @@
 
 import { NextRequest, NextResponse } from "next/server";
-import { fetchGitHubUser, fetchTotalStars, fetchTotalCommits } from "@/lib/github";
+import { fetchGitHubUser, fetchTotalStars, fetchGitHubContributions, calendarDays } from "@/lib/github";
 import { generateStatsSVG, generateErrorSVG } from "@/lib/svg";
 import { getTheme } from "@/lib/themes";
 
@@ -27,16 +27,19 @@ export async function GET(req: NextRequest) {
     }
 
     try {
-        const [user, stars, commits] = await Promise.all([
+        const [user, stars, calendar] = await Promise.all([
             fetchGitHubUser(username),
             fetchTotalStars(username),
-            fetchTotalCommits(username),
+            fetchGitHubContributions(username),
         ]);
 
         const data = {
-            ...user,
+            user: user.login,
+            repos: user.public_repos,
             stars,
-            commits,
+            followers: user.followers,
+            total: calendar.totalContributions,
+            days: calendarDays(calendar),
         };
 
         const theme = getTheme(themeName, overrides);

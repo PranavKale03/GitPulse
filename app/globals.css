@@ -177,7 +177,7 @@ button, label, summary { cursor: pointer; }
 .controls { display: grid; gap: 28px; }
 .controls legend { font-weight: 700; margin-bottom: 10px; }
 .segments { min-width: 0; }
-.segments label { position: relative; display: inline-block; margin-right: 6px; }
+.segments label { position: relative; display: inline-block; margin: 0 6px 6px 0; }
 .segments span { display: block; padding: 9px 17px; border: 2px solid var(--rule); border-radius: 9px; font-weight: 600; text-transform: capitalize; background: var(--surface); transition: border-color 0.2s, background 0.25s, color 0.25s; }
 .segments label:hover span { border-color: var(--ink); }
 .segments input:checked ~ span { background: var(--ink); border-color: var(--ink); color: #fff; }
@@ -191,7 +191,6 @@ button, label, summary { cursor: pointer; }
 .colours input::-moz-color-swatch { border: 0; }
 .colours button { justify-self: start; grid-column: 1 / -1; font-weight: 600; padding: 6px 0; text-decoration: underline 2px var(--line); text-underline-offset: 6px; }
 .colours button:disabled { color: var(--muted); text-decoration-color: transparent; cursor: default; }
-.hint { color: var(--muted); font-size: 0.95rem; line-height: 1.45; margin-top: -14px; }
 .readme-page { border: 1px solid; border-radius: 12px; padding: clamp(16px, 2.8vw, 40px); transition: background 0.45s, color 0.45s, border-color 0.45s; }
 .readme-page[data-page="light"] { background: #fff; color: #1f2328; border-color: #d1d9e0; }
 .readme-page[data-page="dark"] { background: #0d1117; color: #f0f6fc; border-color: #3d444d; }
@@ -295,7 +294,8 @@ button, label, summary { cursor: pointer; }
 .prose :not(pre) > code { font-size: 0.9em; background: #e3e8eb; padding: 2px 6px; border-radius: 5px; }
 .prose ul { list-style: disc; padding-left: 1.3em; margin-top: 12px; display: grid; gap: 10px; }
 .theme h2 { text-transform: capitalize; }
-.theme img { width: 420px; max-width: 100%; height: auto; }
+.theme-cards { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: start; }
+.theme img { width: 100%; max-width: 420px; height: auto; }
 .table { overflow-x: auto; margin-top: 24px; }
 .prose table { width: 100%; border-collapse: collapse; text-align: left; }
 .prose th { font-weight: 700; border-bottom: 3px solid var(--ink); }

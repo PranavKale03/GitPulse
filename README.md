@@ -39,14 +39,14 @@ Cards update on their own. GitHub data is kept for an hour, so new activity can 
 
 ## Options
 
-The stats and streak cards accept these. The trophies card takes only `username`.
+All three cards accept these. See every design on the [themes page](https://gitspulse.vercel.app/docs/themes).
 
 | Option | Default | What it sets |
 | --- | --- | --- |
 | `username` | Required | GitHub username |
-| `theme` | `dark` | `dark`, `light` or `neon` |
+| `theme` | `dark` | `dark`, `light`, `neon`, `route`, `skyline`, `ledger` or `blueprint` |
 | `bg`, `border`, `title`, `text`, `accent` | From the theme | Colours, as hex without the `#` |
-| `icon` | From the theme | Icon colour, on the stats card only |
+| `icon` | From the theme | Icon colour on the stats card; also part of some designs |
 
 ```md
 ![GitHub stats](https://gitspulse.vercel.app/api/cards/stats?username=yourname&theme=light&accent=e8461e)

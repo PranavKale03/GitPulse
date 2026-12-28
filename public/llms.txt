@@ -10,8 +10,7 @@ To add a card, paste one of these lines into a README and replace `yourname` wit
 ![GitHub trophies](https://gitspulse.vercel.app/api/trophies?username=yourname)
 ```
 
-- The stats and streak cards accept `theme` (`dark`, `light` or `neon`; `dark` is the default) and the colours `bg`, `border`, `title`, `text` and `accent`, as hex values without the `#`. The stats card also accepts `icon`.
-- The trophies card takes only `username`.
+- All cards accept `theme` (`dark`, `light`, `neon`, `route`, `skyline`, `ledger` or `blueprint`; `dark` is the default) and the colours `bg`, `border`, `title`, `text` and `accent`, as hex values without the `#`. `icon` colours the stats card icons and parts of some designs.
 - GitHub data is kept for one hour, so new activity can take about that long to appear.
 
 ## Docs

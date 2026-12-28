@@ -1,9 +1,9 @@
-
 export interface Trophy {
     name: string;
     icon: string;
     description: string;
-    achieved: boolean;
+    of: keyof UserStats;
+    at: number;
 }
 
 export interface UserStats {
@@ -12,24 +12,17 @@ export interface UserStats {
     followers: number;
 }
 
-export function calculateTrophies(stats: UserStats): Trophy[] {
-    const trophies: Trophy[] = [];
+export const TROPHIES: Trophy[] = [
+    { name: "First Star", icon: "🌟", description: "1+ Stars", of: "stars", at: 1 },
+    { name: "Rising Star", icon: "⭐", description: "10+ Stars", of: "stars", at: 10 },
+    { name: "Star Struck", icon: "🤩", description: "100+ Stars", of: "stars", at: 100 },
+    { name: "Galaxy Brain", icon: "🌌", description: "500+ Stars", of: "stars", at: 500 },
+    { name: "Committed", icon: "💻", description: "100+ Commits", of: "commits", at: 100 },
+    { name: "Code Machine", icon: "🤖", description: "500+ Commits", of: "commits", at: 500 },
+    { name: "Git Master", icon: "🔥", description: "1k+ Commits", of: "commits", at: 1000 },
+    { name: "Famous", icon: "😎", description: "10+ Followers", of: "followers", at: 10 },
+    { name: "Influencer", icon: "📢", description: "100+ Followers", of: "followers", at: 100 },
+    { name: "Celeb", icon: "📸", description: "500+ Followers", of: "followers", at: 500 },
+];
 
-    // Star Trophies
-    if (stats.stars >= 1) trophies.push({ name: "First Star", icon: "🌟", description: "1+ Stars", achieved: true });
-    if (stats.stars >= 10) trophies.push({ name: "Rising Star", icon: "⭐", description: "10+ Stars", achieved: true });
-    if (stats.stars >= 100) trophies.push({ name: "Star Struck", icon: "🤩", description: "100+ Stars", achieved: true });
-    if (stats.stars >= 500) trophies.push({ name: "Galaxy Brain", icon: "🌌", description: "500+ Stars", achieved: true });
-
-    // Commit Trophies
-    if (stats.commits >= 100) trophies.push({ name: "Committed", icon: "💻", description: "100+ Commits", achieved: true });
-    if (stats.commits >= 500) trophies.push({ name: "Code Machine", icon: "🤖", description: "500+ Commits", achieved: true });
-    if (stats.commits >= 1000) trophies.push({ name: "Git Master", icon: "🔥", description: "1k+ Commits", achieved: true });
-
-    // 1000 Repos (Just Kidding, maybe followers?)
-    if (stats.followers >= 10) trophies.push({ name: "Famous", icon: "😎", description: "10+ Followers", achieved: true });
-    if (stats.followers >= 100) trophies.push({ name: "Influencer", icon: "📢", description: "100+ Followers", achieved: true });
-    if (stats.followers >= 500) trophies.push({ name: "Celeb", icon: "📸", description: "500+ Followers", achieved: true });
-
-    return trophies;
-}
+export const calculateTrophies = (stats: UserStats) => TROPHIES.filter((t) => stats[t.of] >= t.at);

@@ -6,7 +6,7 @@ import { REPO_URL } from "@/lib/site";
 export const metadata = pageMeta(
   "/docs/faq",
   "FAQ: GitHub README cards",
-  "Answers about GitPulse cards: what they cost, how often they update, what Total Commits counts, and how to host them yourself.",
+  "Answers about GitPulse cards: what they cost, how often they update, what counts as a contribution, and how to host them yourself.",
 );
 
 // Plain text, so the page and its structured data always say the same thing.
@@ -15,8 +15,8 @@ const FAQ: { q: string; a: string; link?: [string, string] }[] = [
   { q: "How do I add GitHub stats to my profile README?", a: "Enter your username on the GitPulse homepage, copy the markdown, and paste it into the README.md of the public repository named after your username.", link: ["Follow the steps", "/docs/getting-started"] },
   { q: "Is GitPulse free?", a: "Yes. It’s free to use and open source under the MIT License. There’s no account to create and no key to set up." },
   { q: "How often do cards update?", a: "GitPulse keeps GitHub data for one hour. If you just pushed a commit, it can take about an hour to appear. GitHub also keeps its own copy of README images, which can add a further delay." },
-  { q: "What does “Total Commits” count?", a: "The contribution total GitHub shows on your profile for the last year. That includes pull requests, issues and reviews as well as commits." },
-  { q: "Can I change the colours?", a: "Yes, on the stats and streak cards. Choose the dark, light or neon theme, or set your own colours. The trophies card has a single style.", link: ["See the themes", "/docs/themes"] },
+  { q: "What counts as a contribution?", a: "Cards use the total GitHub shows on your profile for the last year. That includes pull requests, issues and reviews as well as commits." },
+  { q: "Can I change the colours?", a: "Yes. Choose one of seven designs, or set your own background, border, title, text and accent colours. It works on all three cards.", link: ["See the themes", "/docs/themes"] },
   { q: "Can I use the cards outside GitHub?", a: "Yes. Each card is an ordinary SVG image, so it works anywhere that can show an image from a URL." },
   { q: "Can I host this myself?", a: "Yes. Fork the GitHub repository, deploy it to Vercel or any Node.js host, and add your own GitHub token. The README has the steps.", link: ["Open the repository", REPO_URL] },
 ];

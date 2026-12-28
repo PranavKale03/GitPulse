@@ -18,7 +18,7 @@ export default function DocsPage() {
       <h2>What GitPulse does</h2>
       <p>
         GitPulse turns a GitHub username into SVG cards you can embed in a README. There are three: <b>stats</b>{" "}
-        (repositories, stars and commits), <b>streak</b> (your current run of days with a contribution) and{" "}
+        (repositories, stars, followers and contributions), <b>streak</b> (your current run of days with a contribution) and{" "}
         <b>trophies</b> (milestones you’ve reached). There’s nothing to install and no account to create.
       </p>
 

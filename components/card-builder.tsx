@@ -195,11 +195,11 @@ function ReadmePreview({ user }: { user: string }) {
   return (
     <section className="station readme" aria-labelledby="readme-title">
       <h2 id="readme-title">See it where it will live</h2>
-      <p className="lede">Your cards sit on a GitHub page, so check them there. Pick a theme or set your own colours.</p>
+      <p className="lede">Your cards sit on a GitHub page, so check them there. Pick a design or set your own colours.</p>
       <div className="readme-grid">
         <div className="controls">
           <fieldset className="segments">
-            <legend>Theme</legend>
+            <legend>Design</legend>
             {Object.keys(themes).map((name) => (
               <label key={name}>
                 <input
@@ -245,7 +245,6 @@ function ReadmePreview({ user }: { user: string }) {
             ))}
           </fieldset>
           <CodeBlock wrap code={markdown} label={which === "all" ? "Copy all three cards" : `Copy ${which} card`} />
-          <p className="hint">Trophies come in one style, so themes don’t change them.</p>
         </div>
         <div className="readme-page" data-page={page} role="group" aria-label="Preview of your README on GitHub">
           <p><span>{user}</span> / README.md</p>

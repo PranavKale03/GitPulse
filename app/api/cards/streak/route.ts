@@ -1,6 +1,6 @@
 
 import { NextRequest, NextResponse } from "next/server";
-import { fetchGitHubContributions, calculateStreak } from "@/lib/github";
+import { fetchGitHubContributions, calculateStreak, calendarDays } from "@/lib/github";
 import { generateStreakSVG, generateErrorSVG } from "@/lib/svg";
 import { getTheme } from "@/lib/themes";
 
@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
         const streak = calculateStreak(calendar);
 
         const theme = getTheme(themeName, overrides);
-        const svg = generateStreakSVG(streak, username, theme);
+        const svg = generateStreakSVG({ user: username, streak, days: calendarDays(calendar) }, theme);
 
         return new NextResponse(svg, {
             headers: {

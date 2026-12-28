@@ -3,7 +3,34 @@ import { CardBuilder } from "@/components/card-builder";
 import { CodeBlock } from "@/components/copy";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { REPO_URL } from "@/lib/site";
+import { JsonLd, pageMeta } from "@/lib/seo";
+import { REPO_URL, SITE_URL } from "@/lib/site";
+
+const description =
+  "GitPulse turns a GitHub username into stats, streak and trophy cards for your profile README. Free, open source, no account needed.";
+
+export const metadata = pageMeta("/", "GitPulse: GitHub stats cards for your profile README", description);
+
+const about = {
+  "@graph": [
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "GitPulse", url: `${SITE_URL}/`, description, inLanguage: "en" },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/#app`,
+      name: "GitPulse",
+      url: `${SITE_URL}/`,
+      description,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      license: `${REPO_URL}/blob/main/LICENSE`,
+      image: `${SITE_URL}/opengraph-image.png`,
+      sameAs: REPO_URL,
+      author: { "@type": "Organization", name: "Beyond Zero", url: "https://beyond-zero.vercel.app" },
+    },
+  ],
+};
 
 const selfHost = `git clone ${REPO_URL}.git
 cd GitPulse
@@ -14,6 +41,7 @@ pnpm dev`;
 export default function Home() {
   return (
     <>
+      <JsonLd data={about} />
       <SiteHeader />
       <main id="main">
         <CardBuilder>

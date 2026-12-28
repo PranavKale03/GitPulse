@@ -1,0 +1,27 @@
+# GitPulse
+
+> GitPulse turns a GitHub username into stats, streak and trophy cards (SVG images) for a GitHub profile README. It is free, open source under the MIT License, and needs no account or API key.
+
+To add a card, paste one of these lines into a README and replace `yourname` with a GitHub username:
+
+```md
+![GitHub stats](https://gitspulse.vercel.app/api/cards/stats?username=yourname)
+![GitHub streak](https://gitspulse.vercel.app/api/cards/streak?username=yourname)
+![GitHub trophies](https://gitspulse.vercel.app/api/trophies?username=yourname)
+```
+
+- The stats and streak cards accept `theme` (`dark`, `light` or `neon`; `dark` is the default) and the colours `bg`, `border`, `title`, `text` and `accent`, as hex values without the `#`. The stats card also accepts `icon`.
+- The trophies card takes only `username`.
+- GitHub data is kept for one hour, so new activity can take about that long to appear.
+
+## Docs
+
+- [Overview](https://gitspulse.vercel.app/docs): what each card shows
+- [Getting started](https://gitspulse.vercel.app/docs/getting-started): create a profile README and add a card
+- [Themes](https://gitspulse.vercel.app/docs/themes): built-in themes and custom colours
+- [API reference](https://gitspulse.vercel.app/docs/api): card addresses and options
+- [FAQ](https://gitspulse.vercel.app/docs/faq): updates, numbers and hosting
+
+## Source
+
+- [GitHub repository](https://github.com/PranavKale03/GitPulse): code, self-hosting steps and issues

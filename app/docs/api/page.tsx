@@ -1,8 +1,12 @@
-import type { Metadata } from "next";
 import { CodeBlock } from "@/components/copy";
+import { DocsBreadcrumb, pageMeta } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = { title: "API reference" };
+export const metadata = pageMeta(
+  "/docs/api",
+  "Card API reference",
+  "Addresses and options for the GitPulse stats, streak and trophies cards. Each is a GET request that returns an SVG. No key needed.",
+);
 
 const OPTIONS = [
   ["username", "Required", "GitHub username."],
@@ -18,6 +22,7 @@ const OPTIONS = [
 export default function ApiReferencePage() {
   return (
     <>
+      <DocsBreadcrumb name="API reference" path="/docs/api" />
       <h1>API reference</h1>
       <p className="lede">Each card is a GET request that returns an SVG image. No key is needed.</p>
 

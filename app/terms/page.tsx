@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "Terms of Service for GitPulse - Rules and regulations for using our website.",
-};
+export const metadata = pageMeta("/terms", "Terms of Service", "Terms of Service for GitPulse - Rules and regulations for using our website.");
 
 export default function Page() {
   return (

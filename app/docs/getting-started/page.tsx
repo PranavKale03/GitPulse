@@ -1,13 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeBlock } from "@/components/copy";
+import { DocsBreadcrumb, pageMeta } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Getting started" };
+export const metadata = pageMeta(
+  "/docs/getting-started",
+  "Add GitHub stats to your profile README",
+  "Create your GitHub profile repository, copy a GitPulse stats, streak or trophies card, and paste it into your README. Three steps.",
+);
 
 export default function GettingStartedPage() {
   return (
     <>
+      <DocsBreadcrumb name="Getting started" path="/docs/getting-started" />
       <h1>Getting started</h1>
       <p className="lede">Add a card to your GitHub profile in three steps.</p>
 

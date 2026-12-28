@@ -6,15 +6,9 @@ import "./globals.css";
 const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-mono-code", subsets: ["latin"] });
 
-const title = "GitPulse: GitHub cards for your profile README";
-const description = "Stats, streak and trophy cards for your GitHub profile README. Free and open source.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: title, template: "%s | GitPulse" },
-  description,
-  openGraph: { title, description, url: "/", siteName: "GitPulse", locale: "en_US", type: "website" },
-  twitter: { card: "summary_large_image", title, description },
+  title: { default: "GitPulse", template: "%s | GitPulse" },
 };
 
 export const viewport: Viewport = { themeColor: "#f3f5f6" };

@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Privacy Policy for GitPulse - Understand how we handle your data.",
-};
+export const metadata = pageMeta("/privacy", "Privacy Policy", "Privacy Policy for GitPulse - Understand how we handle your data.");
 
 export default function Page() {
   return (

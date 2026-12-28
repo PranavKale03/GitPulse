@@ -309,8 +309,9 @@ button, label, summary { cursor: pointer; }
 .faq details::details-content { height: 0; overflow: clip; transition: height 0.45s var(--ease), content-visibility 0.45s allow-discrete; }
 .faq details[open]::details-content { height: auto; }
 .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 20px; font-size: 1.2rem; font-weight: 700; list-style: none; }
+.faq summary h2 { margin: 0; font: inherit; letter-spacing: inherit; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary svg { flex: none; color: var(--line-text); transition: rotate 0.4s var(--ease); }
+.faq summary svg { flex: none; margin: 0; color: var(--line-text); transition: rotate 0.4s var(--ease); }
 .faq details[open] summary svg { rotate: 45deg; }
 .faq details p { padding-bottom: 24px; }
 .legal { padding-block: 44px 110px; }

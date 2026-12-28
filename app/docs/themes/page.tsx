@@ -1,15 +1,20 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeBlock } from "@/components/copy";
 import { cardPath } from "@/lib/cards";
+import { DocsBreadcrumb, pageMeta } from "@/lib/seo";
 import { DEFAULT_USER, SITE_URL } from "@/lib/site";
 import { themes } from "@/lib/themes";
 
-export const metadata: Metadata = { title: "Themes" };
+export const metadata = pageMeta(
+  "/docs/themes",
+  "Card themes and colours",
+  "See the dark, light and neon themes for GitPulse GitHub cards, and set your own background, border, title, text and accent colours.",
+);
 
 export default function ThemesPage() {
   return (
     <>
+      <DocsBreadcrumb name="Themes" path="/docs/themes" />
       <h1>Themes</h1>
       <p className="lede">Three built-in themes for the stats and streak cards. Dark is the default.</p>
 

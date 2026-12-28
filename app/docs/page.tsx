@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { CodeBlock } from "@/components/copy";
+import { pageMeta } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+
+export const metadata = pageMeta(
+  "/docs",
+  "Docs: GitHub README cards",
+  "What the GitPulse stats, streak and trophy cards show, how to add one to your GitHub profile README, and how often they update.",
+);
 
 export default function DocsPage() {
   return (

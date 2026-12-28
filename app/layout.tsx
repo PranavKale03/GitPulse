@@ -1,60 +1,28 @@
-
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Figtree, Geist_Mono } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
+const mono = Geist_Mono({ variable: "--font-mono-code", subsets: ["latin"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = "GitPulse: GitHub cards for your profile README";
+const description = "Stats, streak and trophy cards for your GitHub profile README. Free and open source.";
 
 export const metadata: Metadata = {
-  title: "GitPulse - GitHub Profile Visualizer",
-  description: "Generate beautiful stats, streaks, and trophies for your GitHub profile README.",
-  openGraph: {
-    title: "GitPulse - GitHub Profile Visualizer",
-    description: "Generate beautiful stats, streaks, and trophies for your GitHub profile README.",
-    url: "https://gitpulse.vercel.app",
-    siteName: "GitPulse",
-    images: [
-      {
-        url: "/Logo.png",
-        width: 1200,
-        height: 630,
-        alt: "GitPulse Logo",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "GitPulse - GitHub Profile Visualizer",
-    description: "Generate beautiful stats, streaks, and trophies for your GitHub profile README.",
-    images: ["/Logo.png"],
-  },
-  icons: {
-    icon: "/Logo.png",
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: "%s | GitPulse" },
+  description,
+  openGraph: { title, description, url: "/", siteName: "GitPulse", locale: "en_US", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#f3f5f6" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0a]`}
-      >
-        {children}
-      </body>
+    <html lang="en" className={`${figtree.variable} ${mono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

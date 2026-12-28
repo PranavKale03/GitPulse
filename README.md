@@ -1,115 +1,77 @@
-# 📊 GitState - GitHub Profile Stats & Streaks
-
-> **Dynamically generated stats, streaks, and trophies for your GitHub Profile README.**
-
 <p align="center">
-  <img src="https://gitspulse.vercel.app/api/stats?user=PranavKale03">
+  <a href="https://gitspulse.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="public/brand/banner-dark.png">
+      <img src="public/brand/banner-light.png" alt="GitPulse" width="840">
+    </picture>
+  </a>
 </p>
 
----
-
 <p align="center">
-  <img src="https://gitspulse.vercel.app/api/streak?user=PranavKale03">
+  Stats, streak and trophy cards for your GitHub profile README. Free and open source.
 </p>
 
----
-
 <p align="center">
-  <img src="https://gitspulse.vercel.app/api/trophies?user=PranavKale03">
+  <a href="https://gitspulse.vercel.app"><b>Make your card</b></a> ·
+  <a href="https://gitspulse.vercel.app/docs">Docs</a> ·
+  <a href="https://gitspulse.vercel.app/docs/themes">Themes</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
-_(Replace `PranavKale03` with your GitHub username to see your stats!)_
+<p align="center">
+  <img src="https://gitspulse.vercel.app/api/cards/stats?username=PranavKale03" alt="GitPulse stats card">
+  <img src="https://gitspulse.vercel.app/api/cards/streak?username=PranavKale03" alt="GitPulse streak card">
+</p>
 
-## 🚀 Features
+## Add a card to your profile
 
-- **📈 GitHub Stats Card**: Displays your repositories, followers, following, and account creation date.
-- **🔥 Contributions Streak**: Tracks your current daily contribution streak.
-- **🏆 Trophies**: Awards trophies based on your stars, commits, and followers.
-- **⚡ Super Fast**: Built with Next.js and deployed on Vercel Edge Network.
-- **🎨 SVG Images**: Crisp, scalable images that look great on any screen.
-
-## 🛠️ Usage
-
-Copy and paste the following into your GitHub Profile `README.md`.
-
-### 1. Stats Card
+Enter your username at [gitspulse.vercel.app](https://gitspulse.vercel.app) and copy the markdown, or paste one of these into your profile README and replace `yourname`:
 
 ```md
-![GitHub Stats](https://gitspulse.vercel.app/api/stats?user=YOUR_USERNAME)
+![GitHub stats](https://gitspulse.vercel.app/api/cards/stats?username=yourname)
+![GitHub streak](https://gitspulse.vercel.app/api/cards/streak?username=yourname)
+![GitHub trophies](https://gitspulse.vercel.app/api/trophies?username=yourname)
 ```
 
-### 2. Streak Card
+Your profile README lives in a public repository named after you, such as `octocat/octocat`. [Getting started](https://gitspulse.vercel.app/docs/getting-started) covers creating one.
+
+Cards update on their own. GitHub data is kept for an hour, so new activity can take about that long to appear.
+
+## Options
+
+The stats and streak cards accept these. The trophies card takes only `username`.
+
+| Option | Default | What it sets |
+| --- | --- | --- |
+| `username` | Required | GitHub username |
+| `theme` | `dark` | `dark`, `light` or `neon` |
+| `bg`, `border`, `title`, `text`, `accent` | From the theme | Colours, as hex without the `#` |
+| `icon` | From the theme | Icon colour, on the stats card only |
 
 ```md
-![GitHub Streak](https://gitspulse.vercel.app/api/streak?user=YOUR_USERNAME)
+![GitHub stats](https://gitspulse.vercel.app/api/cards/stats?username=yourname&theme=light&accent=e8461e)
 ```
 
-### 3. Trophies
+## Run it yourself
 
-```md
-![GitHub Trophies](https://gitspulse.vercel.app/api/trophies?user=YOUR_USERNAME)
-```
-
----
-
-## 🏗️ Self-Hosting (Build Your Own)
-
-Want to run your own instance? It's easy!
-
-### 1. Clone the Repo
+You need [Node.js](https://nodejs.org) 22.18 or later, [pnpm](https://pnpm.io), and a [GitHub personal access token](https://github.com/settings/tokens). A classic token needs no scopes to read public data.
 
 ```bash
-git clone https://github.com/PranavKale03/git-state.git
-cd git-state
-```
-
-### 2. Install Dependencies
-
-```bash
+git clone https://github.com/PranavKale03/GitPulse.git
+cd GitPulse
 pnpm install
+echo "GITHUB_TOKEN=your_token" > .env.local
+pnpm dev
 ```
 
-### 3. Environment Variables
+Open [localhost:3000](http://localhost:3000).
 
-Create a `.env.local` file in the root directory and add your GitHub Token.
+To deploy, import your fork into [Vercel](https://vercel.com/new) and add `GITHUB_TOKEN` as an environment variable. Any host that runs Next.js works.
 
-```env
-GITHUB_TOKEN  =  your_github_pat_token
-```
+## Contributing
 
-> **Note**: Generate a [GitHub Personal Access Token](https://github.com/settings/tokens) with `repo` and `user` scopes.
+Bug reports, ideas and pull requests are welcome. Start with the [contributing guide](CONTRIBUTING.md). To report a vulnerability, follow the [security policy](SECURITY.md).
 
-### 4. Run Locally
+## License
 
-```bash
-pnpm run dev
-```
-
-Visit `http://localhost:3000/api/stats?user=yourusername`.
-
-## 🚀 Deploy to Vercel
-
-The easiest way to deploy is to use Vercel.
-
-1.  Push your code to a GitHub repository.
-2.  Import the project into Vercel.
-3.  Add `GITHUB_TOKEN` to the **Environment Variables** in Vercel settings.
-4.  Deploy! 🚀
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to open an issue or submit a pull request.
-
-1.  Fork the project.
-2.  Create your feature branch (`git checkout -b feature/AmazingFeature`).
-3.  Commit your changes (`git commit -m 'Add some AmazingFeature'`).
-4.  Push to the branch (`git push origin feature/AmazingFeature`).
-5.  Open a Pull Request.
-
-## 📄 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
-## Copyright
-
-Copyright (c) 2026 Pranav Kale
+[MIT](LICENSE) © 2026 Pranav Kale

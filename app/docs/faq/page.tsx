@@ -1,77 +1,29 @@
-"use client";
+import type { Metadata } from "next";
+import { Plus } from "lucide-react";
+import { REPO_URL } from "@/lib/site";
 
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@/components/ui/accordion"
-import { motion } from "framer-motion";
+export const metadata: Metadata = { title: "FAQ" };
+
+const FAQ: [string, React.ReactNode][] = [
+  ["How often do cards update?", "GitPulse keeps GitHub data for one hour. If you just pushed a commit, it can take about an hour to appear. GitHub also keeps its own copy of README images, which can add a further delay."],
+  ["What does “Total Commits” count?", "The contribution total GitHub shows on your profile for the last year. That includes pull requests, issues and reviews as well as commits."],
+  ["Can I use the cards outside GitHub?", "Yes. Each card is an ordinary SVG image, so it works anywhere that can show an image from a URL."],
+  ["Can I host this myself?", <>Yes. Fork the <a href={REPO_URL}>GitHub repository</a>, deploy it to Vercel or any Node.js host, and add your own GitHub token. The README has the steps.</>],
+];
 
 export default function FAQPage() {
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.2
-            }
-        }
-    };
-
-    const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: {
-            y: 0,
-            opacity: 1,
-            transition: {
-                duration: 0.5
-            }
-        }
-    };
-
-    return (
-        <motion.div
-            className="space-y-8"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-        >
-            <motion.div variants={itemVariants}>
-                <h1 className="text-4xl font-bold mb-4 text-white">Frequently Asked Questions</h1>
-                <p className="text-xl text-muted-foreground">
-                    Common questions about usage, limits, and behavior.
-                </p>
-            </motion.div>
-
-            <motion.div variants={itemVariants}>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1" className="border-b border-white/10">
-                        <AccordionTrigger className="text-white hover:text-[var(--electric-blue)]">How often does the data update?</AccordionTrigger>
-                        <AccordionContent className="text-gray-400">
-                            We cache GitHub data for <strong>1 hour</strong> to ensure fast load times and prevent hitting GitHub's API limits.
-                            If you just pushed a commit, it might take up to an hour to appear on your card.
-                        </AccordionContent>
-                    </AccordionItem>
-
-                    <AccordionItem value="item-2" className="border-b border-white/10">
-                        <AccordionTrigger className="text-white hover:text-[var(--electric-blue)]">What is the rate limit?</AccordionTrigger>
-                        <AccordionContent className="text-gray-400">
-                            To prevent abuse, we limit requests to <strong>60 per hour per IP address</strong>.
-                            However, since GitHub caches readme images on their side via camo.githubusercontent.com, regular profile views rarely hit our server directly after the first load.
-                        </AccordionContent>
-                    </AccordionItem>
-
-                    <AccordionItem value="item-3" className="border-b border-white/10">
-                        <AccordionTrigger className="text-white hover:text-[var(--electric-blue)]">Can I host this myself?</AccordionTrigger>
-                        <AccordionContent className="text-gray-400">
-                            Yes! GitPulse is open source. You can fork the repository, set up your own Vercel project, and add your own GitHub Token.
-                            Check the <a href="https://github.com/PranavKale03/GitPulse" className="underline text-white">GitHub repo</a> for instructions.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            </motion.div>
-        </motion.div>
-    );
+  return (
+    <>
+      <h1>FAQ</h1>
+      <p className="lede">Common questions about updates, numbers and hosting.</p>
+      <div className="faq">
+        {FAQ.map(([question, answer]) => (
+          <details key={question}>
+            <summary>{question}<Plus aria-hidden size={22} /></summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </>
+  );
 }

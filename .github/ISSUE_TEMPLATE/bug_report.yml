@@ -1,0 +1,29 @@
+name: Bug report
+description: A card or page isn't working as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: Say what you expected and what you saw. Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Card or page URL
+      placeholder: https://gitspulse.vercel.app/api/cards/stats?username=yourname
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: dropdown
+    id: host
+    attributes:
+      label: Where does it happen?
+      options:
+        - gitspulse.vercel.app
+        - My own copy
+    validations:
+      required: true

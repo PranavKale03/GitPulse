@@ -1,105 +1,33 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CodeBlock } from "@/components/copy";
+import { cardPath } from "@/lib/cards";
+import { DEFAULT_USER, SITE_URL } from "@/lib/site";
+import { themes } from "@/lib/themes";
 
-import { motion } from "framer-motion";
+export const metadata: Metadata = { title: "Themes" };
 
 export default function ThemesPage() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.5,
-      },
-    },
-  };
-
   return (
-    <motion.div
-      className="space-y-8"
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-    >
-      <motion.div variants={itemVariants}>
-        <h1 className="text-4xl font-bold mb-4 text-white">Themes Gallery</h1>
-        <p className="text-xl text-muted-foreground">
-          Explore the built-in themes available in GitPulse.
-        </p>
-      </motion.div>
+    <>
+      <h1>Themes</h1>
+      <p className="lede">Three built-in themes for the stats and streak cards. Dark is the default.</p>
 
-      <div className="grid grid-cols-1 gap-8">
-        {/* Dark Theme */}
-        <motion.div
-          variants={itemVariants}
-          className="border border-white/10 rounded-xl overflow-hidden bg-black/50"
-        >
-          <div className="p-4 border-b border-white/10 bg-white/5 flex justify-between items-center">
-            <h3 className="font-semibold text-white">Dark (Default)</h3>
-            <span className="text-xs font-mono bg-black px-2 py-1 rounded text-gray-400">
-              theme=dark
-            </span>
-          </div>
-          <div className="p-8 flex justify-center bg-[#0d1117]">
-            {/* Placeholder for visual representation or actual img tag */}
-            <img
-              src="/api/cards/stats?username=PranavKale03&theme=dark"
-              alt="Dark Theme Preview"
-              className="shadow-2xl rounded-lg"
-            />
-          </div>
-        </motion.div>
+      {Object.keys(themes).map((name) => (
+        <section key={name} className="theme">
+          <h2>{name}</h2>
+          {/* eslint-disable-next-line @next/next/no-img-element -- an SVG from our own API; nothing to optimise */}
+          <img src={cardPath("stats", DEFAULT_USER, name)} alt={`Stats card in the ${name} theme`} width={420} height={190} />
+          <CodeBlock code={`![GitHub stats](${SITE_URL}/api/cards/stats?username=yourname&theme=${name})`} />
+        </section>
+      ))}
 
-        {/* Neon Theme */}
-        <motion.div
-          variants={itemVariants}
-          className="border border-white/10 rounded-xl overflow-hidden bg-black/50"
-        >
-          <div className="p-4 border-b border-white/10 bg-white/5 flex justify-between items-center">
-            <h3 className="font-semibold text-white">Neon</h3>
-            <span className="text-xs font-mono bg-black px-2 py-1 rounded text-gray-400">
-              theme=neon
-            </span>
-          </div>
-          <div className="p-8 flex justify-center bg-black">
-            <img
-              src="/api/cards/stats?username=PranavKale03&theme=neon"
-              alt="Neon Theme Preview"
-              className="shadow-2xl rounded-lg shadow-purple-500/20"
-            />
-          </div>
-        </motion.div>
-
-        {/* Light Theme */}
-        <motion.div
-          variants={itemVariants}
-          className="border border-white/10 rounded-xl overflow-hidden bg-black/50"
-        >
-          <div className="p-4 border-b border-white/10 bg-white/5 flex justify-between items-center">
-            <h3 className="font-semibold text-white">Light</h3>
-            <span className="text-xs font-mono bg-black px-2 py-1 rounded text-gray-400">
-              theme=light
-            </span>
-          </div>
-          <div className="p-8 flex justify-center bg-white">
-            <img
-              src="/api/cards/stats?username=PranavKale03&theme=light"
-              alt="Light Theme Preview"
-            />
-          </div>
-        </motion.div>
-      </div>
-    </motion.div>
+      <h2>Your own colours</h2>
+      <p>
+        Add any colour from the <Link href="/docs/api">API reference</Link> to override part of a theme. Leave out the{" "}
+        <code>#</code>. You can also pick colours and preview them on the <Link href="/">homepage</Link>.
+      </p>
+      <CodeBlock code={`![GitHub stats](${SITE_URL}/api/cards/stats?username=yourname&bg=11161d&title=ffffff&accent=e8461e)`} />
+    </>
   );
 }
